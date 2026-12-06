@@ -1,31 +1,59 @@
-// Scroll reveal
-const observer = new IntersectionObserver(
-  entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-  { threshold: 0.12 }
-);
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+// Scroll reveal — siblings in the same container stagger in slightly
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealEls = document.querySelectorAll('.reveal');
+
+revealEls.forEach(el => {
+  if (reduceMotion || !el.parentElement) return;
+  const siblings = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+  const i = siblings.indexOf(el);
+  if (i > 0) el.style.transitionDelay = `${Math.min(i, 5) * 70}ms`;
+});
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    }),
+    { threshold: 0.12 }
+  );
+  revealEls.forEach(el => observer.observe(el));
+} else {
+  revealEls.forEach(el => el.classList.add('visible'));
+}
 
 // Mobile nav toggle
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('.nav-links');
+
+function setNav(open) {
+  navToggle.classList.toggle('open', open);
+  navLinks.classList.toggle('open', open);
+  document.body.classList.toggle('nav-open', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+}
+
 if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => {
-    navToggle.classList.toggle('open');
-    navLinks.classList.toggle('open');
+  navToggle.addEventListener('click', () => setNav(!navLinks.classList.contains('open')));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setNav(false)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+      setNav(false);
+      navToggle.focus();
+    }
   });
-  navLinks.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      navToggle.classList.remove('open');
-      navLinks.classList.remove('open');
-    });
-  });
+  // Close if the viewport grows past the mobile breakpoint while open
+  window.matchMedia('(min-width: 769px)').addEventListener('change', e => { if (e.matches) setNav(false); });
 }
 
 // Highlight active nav link based on current page
 const currentPage = location.pathname.split('/').pop() || 'index.html';
 document.querySelectorAll('.nav-links a').forEach(a => {
-  const href = a.getAttribute('href');
-  if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+  const href = a.getAttribute('href').split('/').pop();
+  if (href === currentPage) {
     a.classList.add('active');
+    a.setAttribute('aria-current', 'page');
   }
 });

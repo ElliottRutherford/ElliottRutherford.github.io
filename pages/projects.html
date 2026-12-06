@@ -10,14 +10,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 
   <!-- NAV -->
   <nav>
-    <a class="nav-logo" href="index.html">Elliott<span>.</span></a>
-    <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-    <ul class="nav-links">
+    <a class="nav-logo" href="../index.html">Elliott<span>.</span></a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="site-nav">
       <li><a href="../index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="projects.html">Projects</a></li>
@@ -41,49 +42,36 @@
     <div class="projects-grid">
 
       <!-- PROJECT 1 — ResuméForge -->
-      <a class="project-card reveal" href="https://elliottrutherford.github.io/ResumeForge/" target="_blank">
+      <a class="project-card reveal" href="https://elliottrutherford.github.io/ResumeForge/" target="_blank" rel="noopener">
         <div class="project-icon">📄</div>
         <h3>ResuméForge</h3>
-        <p>A live resume builder with a split-pane editor and real-time preview. Fill in your details and download a print-ready PDF — no sign-up, no backend, no cost.</p>
+        <p>A live resume builder with a split-pane editor, real-time preview, and four design themes. AI-powered suggestions from the Claude API help write job descriptions, and you can export a print-ready PDF. No sign-up, no backend, no data collected.</p>
         <div class="project-tags">
           <span class="tag">React</span>
-          <span class="tag">CSS-in-JS</span>
-          <span class="tag">JSX</span>
-        </div>
-        <span class="project-link">View source →</span>
-      </a>
-
-      <!-- PROJECT 2 -->
-      <a class="project-card reveal" href="https://elliottrutherford.github.io/CatlettsburgDepot/" target="_blank">
-        <div class="project-icon">🐍</div>
-        <h3>Catlettsburg Depot site (HST480)</h3>
-        <p>A simple site for a history project on the C&O train Depot located in Catlettsburg, KY.</p>
-        <p>Made with plain HTML/CSS</p>
-        <div class="project-tags">
-          <span class="tag">HTML, CSS</span>
-          <span class="tag">Web Dev</span>
-        </div>
-        <span class="project-link">View on GitHub →</span>
-      </a>
-
-      <!-- PROJECT 3 -->
-      <a class="project-card reveal" href="#" target="_blank">
-        <div class="project-icon">🌐</div>
-        <h3>Project Title</h3>
-        <p>A short description of what this project does, the problem it solves, and what you learned building it. Keep it to 2–3 sentences.</p>
-        <div class="project-tags">
           <span class="tag">JavaScript</span>
-          <span class="tag">HTML/CSS</span>
+          <span class="tag">Claude API</span>
         </div>
-        <span class="project-link">View Project →</span>
+        <span class="project-link">Open live site ↗</span>
+      </a>
+
+      <!-- PROJECT 2 — Catlettsburg Depot -->
+      <a class="project-card reveal" href="https://elliottrutherford.github.io/CatlettsburgDepot/" target="_blank" rel="noopener">
+        <div class="project-icon">🚂</div>
+        <h3>Catlettsburg Depot (HST 480)</h3>
+        <p>A history site for a class project on the C&amp;O train depot in Catlettsburg, KY. Hand-built in plain HTML and CSS, no frameworks.</p>
+        <div class="project-tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">GitHub Pages</span>
+        </div>
+        <span class="project-link">Open live site ↗</span>
       </a>
 
       <!-- PLACEHOLDER -->
       <div class="project-card placeholder reveal">
         <div class="project-icon">＋</div>
         <h3>More coming soon</h3>
-        <p>Currently cooking up something new. Check back or follow me on GitHub.</p>
-        <div class="project-tags"><span class="tag">TBD</span></div>
+        <p>Currently cooking up something new. Check back, or follow along on <a href="https://github.com/ElliottRutherford" target="_blank" rel="noopener">GitHub ↗</a>.</p>
       </div>
 
     </div>

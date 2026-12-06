@@ -10,14 +10,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 
   <!-- NAV -->
   <nav>
     <a class="nav-logo" href="index.html">Elliott<span>.</span></a>
-    <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-    <ul class="nav-links">
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="site-nav">
       <li><a href="index.html">Home</a></li>
       <li><a href="pages/about.html">About</a></li>
       <li><a href="pages/projects.html">Projects</a></li>
@@ -38,7 +39,7 @@
     <p class="hero-tagline">Building things that actually work<span class="cursor"></span></p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="pages/projects.html">View my work</a>
-      <a class="btn btn-ghost" href="assests/Elliott_Rutherford_Resume.docx" target="_blank">Download résumé ↗</a>
+      <a class="btn btn-ghost" href="assets/Elliott_Rutherford_Resume.pdf" target="_blank" rel="noopener">View résumé (PDF) ↗</a>
     </div>
   </section>
 

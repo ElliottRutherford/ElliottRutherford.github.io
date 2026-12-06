@@ -13,6 +13,18 @@
 
 html { scroll-behavior: smooth; }
 
+::selection { background: var(--amber); color: var(--navy); }
+
+/* keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
 body {
   background: var(--navy);
   color: var(--offwhite);
@@ -120,10 +132,11 @@ nav {
 }
 .btn-primary:hover { box-shadow: 0 8px 30px rgba(92,107,192,0.45); }
 .btn-ghost {
-  border: 1px solid var(--border); color: var(--offwhite);
+  border: 1px solid rgba(255,255,255,0.18); color: var(--offwhite);
   background: transparent;
 }
-.btn-ghost:hover { border-color: var(--indigo-l); }
+.btn-ghost:hover { border-color: var(--indigo-l); background: rgba(121,134,203,0.08); }
+.btn:active { transform: translateY(0); }
 
 /* hero grid lines (decorative) */
 #hero::before {
@@ -188,7 +201,8 @@ section { padding: 6rem 6vw; }
 }
 .about-bio p strong { color: var(--offwhite); font-weight: 500; }
 .about-bio a { color: var(--indigo-l); text-decoration: none; }
-.about-bio a:hover { text-decoration: underline; }
+.about-bio a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.about-bio .bio-cta { margin-top: 1.8rem; }
 
 .skills-block h3 {
   font-family: 'Space Grotesk', sans-serif;
@@ -259,7 +273,9 @@ section { padding: 6rem 6vw; }
   font-weight: 600; color: var(--indigo-l);
   text-decoration: none; margin-top: 1.25rem;
 }
-.project-link:hover { color: var(--offwhite); }
+.project-link { transition: color 0.2s, transform 0.2s; }
+.project-card:hover .project-link { color: var(--offwhite); transform: translateX(3px); }
+.project-card.placeholder p a { color: var(--indigo-l); }
 
 /* ── EXPERIENCE ── */
 #experience { background: var(--navy2); }
@@ -355,7 +371,9 @@ section { padding: 6rem 6vw; }
   display: inline-block; margin-top: 0.9rem;
   font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 600;
   color: var(--indigo-l);
+  transition: color 0.2s, transform 0.2s;
 }
+.home-link-card:hover span { color: var(--offwhite); transform: translateX(3px); }
 
 /* ── FOOTER ── */
 footer {
@@ -384,7 +402,8 @@ footer {
     transform: translateX(100%); transition: transform 0.3s ease;
     border-left: 1px solid var(--border);
   }
-  .nav-links.open { transform: translateX(0); }
+  .nav-links.open { transform: translateX(0); box-shadow: -24px 0 60px rgba(0,0,0,0.45); }
+  body.nav-open { overflow: hidden; }
   .nav-links li { width: 100%; }
   .nav-links a {
     display: block; padding: 0.9rem 0;
@@ -398,4 +417,7 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .cursor { animation: none; opacity: 1; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .btn, .project-card, .home-link-card, .project-link, .home-link-card span { transition: none; }
+  .btn:hover, .project-card:hover, .home-link-card:hover { transform: none; }
+  html { scroll-behavior: auto; }
 }
