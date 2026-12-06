@@ -1,0 +1,23 @@
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Office temp/lock files (created while a document is open)
+~$*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local tooling
+.claude/
+node_modules/
+
+# Logs and env
+*.log
+.env
+.env.*
