@@ -276,6 +276,15 @@ section { padding: 6rem 6vw; }
 .project-link { transition: color 0.2s, transform 0.2s; }
 .project-card:hover .project-link { color: var(--offwhite); transform: translateX(3px); }
 .project-card.placeholder p a { color: var(--indigo-l); }
+.project-downloads { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+.project-downloads a {
+  padding: 0.4rem 0.85rem; border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.18);
+  font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 600;
+  color: var(--offwhite); text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.project-downloads a:hover { border-color: var(--indigo-l); background: rgba(121,134,203,0.08); }
 
 /* ── EXPERIENCE ── */
 #experience { background: var(--navy2); }
