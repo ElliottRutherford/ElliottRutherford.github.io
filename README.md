@@ -15,6 +15,8 @@ projects/           Projects, plus the Repo Health Monitor case study in repo-he
 experience/         Experience
 contact/            Contact
 404.html            Shown for any address that doesn't exist
+sitemap.xml         Page list for search engines (update lastmod when a page changes)
+robots.txt          Lets crawlers in and points them to the sitemap
 pages/              Redirects from the old /pages/*.html addresses, so shared links keep working
 css/styles.css      All styles (colors and fonts are set as variables at the top)
 js/script.js        Scroll reveals, mobile menu, active nav link, latest-release badge
