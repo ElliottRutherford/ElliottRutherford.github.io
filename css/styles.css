@@ -477,3 +477,20 @@ footer {
 #not-found > p:not(.section-label) {
   color: var(--slate); font-size: 1.1rem; max-width: 540px; margin-bottom: 2.5rem;
 }
+
+/* ── COPY EMAIL (contact page) ── */
+.copy-email {
+  margin-top: 1.75rem; color: var(--slate); font-size: 0.92rem;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem;
+}
+.copy-email .email { color: var(--offwhite); font-family: 'Space Grotesk', sans-serif; user-select: all; }
+.copy-btn {
+  padding: 0.3rem 0.8rem; border-radius: 6px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.18); background: transparent;
+  font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 600;
+  color: var(--offwhite); transition: border-color 0.2s, background 0.2s;
+}
+.copy-btn:hover { border-color: var(--indigo-l); background: rgba(121,134,203,0.08); }
+.copy-status {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}

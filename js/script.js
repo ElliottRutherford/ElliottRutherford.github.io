@@ -81,3 +81,20 @@ document.querySelectorAll('[data-release-repo]').forEach(async card => {
     card.prepend(badge);
   } catch { /* offline or rate-limited: no badge */ }
 });
+
+// Copy-to-clipboard buttons ([data-copy]); shown only where the Clipboard API is available
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  if (!navigator.clipboard) return;
+  btn.hidden = false;
+  const status = btn.parentElement.querySelector('.copy-status');
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      btn.textContent = 'Copied ✓';
+      if (status) status.textContent = 'Email address copied to clipboard';
+    } catch {
+      btn.textContent = 'Copy failed';
+    }
+    setTimeout(() => { btn.textContent = 'Copy'; if (status) status.textContent = ''; }, 2000);
+  });
+});
