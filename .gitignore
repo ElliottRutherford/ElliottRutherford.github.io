@@ -22,3 +22,6 @@ node_modules/
 .env
 .env.*
 .playwright-mcp/
+
+# Editable résumé source (the site publishes only the PDF)
+resume-source/
