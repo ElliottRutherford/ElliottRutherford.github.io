@@ -57,3 +57,27 @@ document.querySelectorAll('.nav-links a').forEach(a => {
     a.setAttribute('aria-current', 'page');
   }
 });
+
+// Latest-release badge on project cards with data-release-repo; stays hidden if GitHub can't be reached
+document.querySelectorAll('[data-release-repo]').forEach(async card => {
+  const repo = card.dataset.releaseRepo;
+  const key = `release:${repo}`;
+  try {
+    let rel = JSON.parse(sessionStorage.getItem(key) || 'null');
+    if (!rel) {
+      const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
+      if (!res.ok) return;
+      const data = await res.json();
+      rel = { tag: data.tag_name, url: data.html_url, date: data.published_at };
+      sessionStorage.setItem(key, JSON.stringify(rel));
+    }
+    const date = new Date(rel.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const badge = document.createElement('a');
+    badge.className = 'release-badge';
+    badge.href = rel.url;
+    badge.target = '_blank';
+    badge.rel = 'noopener';
+    badge.textContent = `Latest release ${rel.tag} · ${date}`;
+    card.prepend(badge);
+  } catch { /* offline or rate-limited: no badge */ }
+});

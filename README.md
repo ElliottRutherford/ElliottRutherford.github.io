@@ -10,10 +10,11 @@ A static site with no build step: plain HTML, CSS and a little JavaScript, hoste
 
 ```
 index.html          Home page
-pages/              About, Projects, Experience, Education, Contact
+pages/              About (with education), Projects, Repo Health Monitor case study,
+                    Experience, Contact
 css/styles.css      All styles (colors and fonts are set as variables at the top)
-js/script.js        Scroll reveals, mobile menu, active nav link
-assets/             Résumé PDF
+js/script.js        Scroll reveals, mobile menu, active nav link, latest-release badge
+assets/             Résumé PDF, project screenshots, link-preview image
 ```
 
 ## Run it locally

@@ -225,7 +225,8 @@ section { padding: 6rem 6vw; }
 /* ── PROJECTS ── */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  /* two columns on desktop so each card's button row fits on one line */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(440px, calc(50% - 0.75rem))), 1fr));
   gap: 1.5rem;
 }
 .project-card {
@@ -358,7 +359,6 @@ section { padding: 6rem 6vw; }
 
 /* ── HOME PAGE: FEATURED WORK ── */
 #featured { padding-top: 4rem; }
-.featured-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .home-more {
   display: flex; flex-wrap: wrap; gap: 0.75rem 2rem;
   margin-top: 2.5rem;
@@ -416,3 +416,46 @@ footer {
   .btn:hover, .project-card:hover { transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ── LATEST-RELEASE BADGE (added by script.js) ── */
+.project-card[data-release-repo] { position: relative; }
+.release-badge {
+  position: absolute; top: 0.75rem; right: 0.75rem; z-index: 1;
+  padding: 0.3rem 0.7rem; border-radius: 999px;
+  background: rgba(13,27,42,0.88); border: 1px solid rgba(242,166,90,0.5);
+  font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; font-weight: 600;
+  color: var(--amber); text-decoration: none;
+  backdrop-filter: blur(6px);
+}
+.release-badge:hover { border-color: var(--amber); }
+
+/* ── CASE STUDY ── */
+.back-link { color: inherit; text-decoration: none; }
+.back-link:hover { color: var(--offwhite); }
+.case-shot {
+  position: relative; max-width: 1000px; margin: 0 auto 4rem;
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+.case-shot .project-shot { width: 100%; margin: 0; border-bottom: none; }
+.case-body { max-width: 720px; margin: 0 auto; }
+.case-body h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em;
+  margin: 3rem 0 1rem;
+}
+.case-body h2:first-child { margin-top: 0; }
+.case-body p, .case-body li { color: var(--slate); font-size: 1.02rem; }
+.case-body p { margin-bottom: 1rem; }
+.case-body ul { padding-left: 1.2rem; margin-bottom: 1rem; }
+.case-body li { margin-bottom: 0.6rem; }
+.case-body strong { color: var(--offwhite); font-weight: 500; }
+.case-body code {
+  font-size: 0.9em; padding: 0.1rem 0.35rem; border-radius: 4px;
+  background: rgba(255,255,255,0.06); color: var(--offwhite);
+}
+.project-card h3 a { color: inherit; text-decoration: none; }
+.project-card h3 a:hover { color: var(--indigo-l); }
+.project-card .inline-link {
+  color: var(--indigo-l); font-weight: 500; text-decoration: none; white-space: nowrap;
+}
+.project-card .inline-link:hover { color: var(--offwhite); }
