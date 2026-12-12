@@ -2,121 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects — Elliott Rutherford</title>
-  <meta name="description" content="Projects built by Elliott Rutherford." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Elliott Rutherford" />
-  <meta property="og:title" content="Projects — Elliott Rutherford" />
-  <meta property="og:description" content="Projects built by Elliott Rutherford." />
-  <meta property="og:url" content="https://elliottrutherford.github.io/pages/projects.html" />
-  <meta property="og:image" content="https://elliottrutherford.github.io/assets/images/og-image.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Elliott Rutherford: I build developer tools, like an app that flags abandoned GitHub repos." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230D1B2A%22/><text x=%2250%22 y=%2268%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22%23F2A65A%22 font-family=%22Arial%22>E</text></svg>" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css" />
-  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+  <!-- old address: forwards to the clean URL -->
+  <meta http-equiv="refresh" content="0; url=../projects/" />
+  <link rel="canonical" href="https://elliottrutherford.github.io/projects/" />
 </head>
 <body>
-
-  <!-- NAV -->
-  <nav>
-    <a class="nav-logo" href="../index.html">Elliott<span>.</span></a>
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
-    <ul class="nav-links" id="site-nav">
-      <li><a href="../index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="experience.html">Experience</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- PAGE HEADER -->
-  <header class="page-header">
-    <div class="hero-dot"></div>
-    <h1 class="reveal">Projects</h1>
-    <p class="reveal">A few things I've built — some shipped, some still in progress.</p>
-  </header>
-
-  <hr class="divider" />
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="projects-grid">
-
-      <!-- PROJECT — Repo Health Monitor (div, not <a>: it holds several links) -->
-      <div class="project-card reveal" data-release-repo="ElliottRutherford/RepoMonitor">
-        <img class="project-shot" src="../assets/images/repo-health-monitor.jpg" alt="The Repo Health Monitor desktop app listing checked repositories as active, stale or archived" width="1200" height="750" loading="lazy" />
-        <h3><a href="repo-health-monitor.html">Repo Health Monitor</a></h3>
-        <p>Flags GitHub repos nobody maintains anymore: no human commits, releases, merged PRs or maintainer replies in months, with bots ignored. A JavaFX desktop app, CLI and weekly GitHub Action, with change tracking, active-fork discovery and Claude verdicts. <a class="inline-link" href="repo-health-monitor.html">Read the case study →</a></p>
-        <div class="project-tags">
-          <span class="tag">Java</span>
-          <span class="tag">JavaFX</span>
-          <span class="tag">GitHub Actions</span>
-          <span class="tag">Claude API</span>
-        </div>
-        <div class="project-downloads">
-          <a href="https://github.com/ElliottRutherford/RepoMonitor/releases/latest/download/repo-health-monitor-app.zip" aria-label="Download Repo Health Monitor for Windows">Windows ↓</a>
-          <a href="https://github.com/ElliottRutherford/RepoMonitor/releases/latest/download/repo-health-monitor-app-macos.zip" aria-label="Download Repo Health Monitor for macOS (Apple silicon)" title="Apple silicon">macOS ↓</a>
-          <a href="https://github.com/ElliottRutherford/RepoMonitor/releases/latest/download/repo-health-monitor-app-linux.tar.gz" aria-label="Download Repo Health Monitor for Linux (x64)" title="x64">Linux ↓</a>
-          <a href="https://github.com/ElliottRutherford/RepoMonitor" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </div>
-
-      <!-- PROJECT 1 — ResuméForge -->
-      <div class="project-card reveal">
-        <img class="project-shot" src="../assets/images/resumeforge.jpg" alt="The ResuméForge builder: form on the left, live résumé preview on the right" width="1200" height="750" loading="lazy" />
-        <h3>ResuméForge</h3>
-        <p>A live resume builder with a split-pane editor, real-time preview, and four design themes. AI-powered suggestions from the Claude API help write job descriptions, and you can export a print-ready PDF. No sign-up, no backend, no data collected.</p>
-        <div class="project-tags">
-          <span class="tag">React</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">Claude API</span>
-        </div>
-        <div class="project-downloads">
-          <a href="https://elliottrutherford.github.io/ResumeForge/" target="_blank" rel="noopener">Live site ↗</a>
-          <a href="https://github.com/ElliottRutherford/ResumeForge" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </div>
-
-      <!-- PROJECT 2 — Catlettsburg Depot -->
-      <div class="project-card reveal">
-        <img class="project-shot" src="../assets/images/catlettsburg-depot.jpg" alt="The Catlettsburg C&amp;O Depot history site home page" width="1200" height="750" loading="lazy" />
-        <h3>Catlettsburg Depot (HST 480)</h3>
-        <p>A history site for a class project on the C&amp;O train depot in Catlettsburg, KY. Hand-built in plain HTML and CSS, no frameworks.</p>
-        <div class="project-tags">
-          <span class="tag">HTML</span>
-          <span class="tag">CSS</span>
-          <span class="tag">GitHub Pages</span>
-        </div>
-        <div class="project-downloads">
-          <a href="https://elliottrutherford.github.io/CatlettsburgDepot/" target="_blank" rel="noopener">Live site ↗</a>
-          <a href="https://github.com/ElliottRutherford/CatlettsburgDepot" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </div>
-
-      <!-- PLACEHOLDER -->
-      <div class="project-card placeholder reveal">
-        <div class="project-icon">＋</div>
-        <h3>More coming soon</h3>
-        <p>Currently cooking up something new. Check back, or follow along on <a href="https://github.com/ElliottRutherford" target="_blank" rel="noopener">GitHub ↗</a>.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <span>© 2026 Elliott Rutherford</span>
-    <span>Built with HTML, CSS &amp; a lot of caffeine.</span>
-  </footer>
-
-  <script src="../js/script.js"></script>
+  <p>This page has moved to <a href="../projects/">https://elliottrutherford.github.io/projects/</a>.</p>
 </body>
 </html>

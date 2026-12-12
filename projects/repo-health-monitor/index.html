@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repo Health Monitor — Elliott Rutherford</title>
+  <meta name="description" content="Case study: Repo Health Monitor, a desktop app, CLI and GitHub Action that flags GitHub repos nobody maintains anymore." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Elliott Rutherford" />
+  <meta property="og:title" content="Repo Health Monitor — Elliott Rutherford" />
+  <meta property="og:description" content="Case study: Repo Health Monitor, a desktop app, CLI and GitHub Action that flags GitHub repos nobody maintains anymore." />
+  <meta property="og:url" content="https://elliottrutherford.github.io/projects/repo-health-monitor/" />
+  <meta property="og:image" content="https://elliottrutherford.github.io/assets/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Elliott Rutherford: I build developer tools, like an app that flags abandoned GitHub repos." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230D1B2A%22/><text x=%2250%22 y=%2268%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22%23F2A65A%22 font-family=%22Arial%22>E</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="../../">Elliott<span>.</span></a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="site-nav">
+      <li><a href="../../">Home</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="../" class="active">Projects</a></li>
+      <li><a href="../../experience/">Experience</a></li>
+      <li><a href="../../contact/">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="hero-dot"></div>
+    <p class="section-label reveal"><a class="back-link" href="../">← Projects</a> · Case study</p>
+    <h1 class="reveal">Repo Health Monitor</h1>
+    <p class="reveal">A tool that tells you which GitHub repos, including the ones your project depends on, nobody maintains anymore. It runs as a desktop app, on the command line, and as a GitHub Action on every pull request.</p>
+  </header>
+
+  <hr class="divider" />
+
+  <section class="case">
+    <div class="case-shot reveal" data-release-repo="ElliottRutherford/RepoMonitor">
+      <img class="project-shot" src="../../assets/images/repo-health-monitor.jpg" alt="The Repo Health Monitor desktop app after a check: summary counts, a table of repositories marked active, stale or archived, and a detail pane" width="1200" height="750" />
+    </div>
+
+    <div class="case-body">
+      <h2 class="reveal">The problem</h2>
+      <p class="reveal">A dependency can look healthy on GitHub while nobody is actually looking after it. Bots like Dependabot and Renovate keep committing version bumps, so the repo seems active long after its maintainers have moved on. That matters when you're deciding whether to depend on a library, or finding out which of the ones you already use have quietly been left behind.</p>
+
+      <h2 class="reveal">How it decides</h2>
+      <p class="reveal">A repo counts as <strong>active</strong> only if a person did at least one of these within the window you choose (six months by default):</p>
+      <ul class="reveal">
+        <li>a commit to the default branch</li>
+        <li>a release</li>
+        <li>a merged pull request opened by a person</li>
+        <li>a comment on an issue or pull request by the owner, an org member or a collaborator</li>
+      </ul>
+      <p class="reveal">Bot accounts don't count, and neither do pushes to other branches. The app shows which signal was most recent and lists every signal it found, so a verdict is never a black box.</p>
+
+      <h2 class="reveal">What it checks</h2>
+      <ul class="reveal">
+        <li><strong>Your dependencies.</strong> Point it at a build file and it finds the GitHub repo behind each direct dependency. It reads build files from npm, Python, Maven, Gradle, Go, Rust, Ruby, PHP, .NET and Dart/Flutter, looking each package up on its own registry.</li>
+        <li><strong>Known vulnerabilities and deprecations.</strong> Each dependency is checked against OSV.dev, at the exact version your lock file holds, and so are the packages your dependencies pull in. Packages their authors marked deprecated are flagged too.</li>
+        <li><strong>Active forks.</strong> When a repo is stale, people often carry on in a fork. For each stale repo it looks for well-starred forks with recent commits the original doesn't have, and suggests the best ones.</li>
+        <li><strong>Claude's verdict.</strong> Optionally, Claude reads the facts the tool collected for each stale repo and says whether it looks abandoned, finished or just slow-moving, with its reasons.</li>
+      </ul>
+
+      <h2 class="reveal">Design decisions</h2>
+      <ul class="reveal">
+        <li><strong>Never run the user's code.</strong> Build files are read as text, so no Gradle, Maven or npm scripts ever execute. A <code>setup.py</code> or <code>.gemspec</code>, which are code, is reported as not checked rather than run.</li>
+        <li><strong>Keep secrets out of the source.</strong> The GitHub token is saved in the user's OS profile, or comes from a temporary token in GitHub Actions. Only package names and versions go to the registries; the token never does.</li>
+        <li><strong>Fail softly.</strong> If one check fails, such as a lock file it can't read or OSV.dev being down, the report says what failed and the rest of the run carries on.</li>
+        <li><strong>Be a good API citizen.</strong> Lookups respect each registry's rate limits, and repos shared by many packages are checked only once.</li>
+      </ul>
+
+      <h2 class="reveal">Built with</h2>
+      <div class="project-tags reveal">
+        <span class="tag">Java 21</span>
+        <span class="tag">JavaFX</span>
+        <span class="tag">Gradle</span>
+        <span class="tag">GitHub REST API</span>
+        <span class="tag">OSV.dev</span>
+        <span class="tag">Claude API</span>
+        <span class="tag">GitHub Actions</span>
+      </div>
+
+      <h2 class="reveal">Try it</h2>
+      <p class="reveal">The desktop app comes with its own Java built in, so there's nothing else to install. The macOS build is for Apple silicon and isn't signed: the first time, right-click it and choose Open.</p>
+      <div class="reveal">
+        <div class="project-downloads">
+          <a href="https://github.com/ElliottRutherford/RepoMonitor/releases/latest/download/repo-health-monitor-app.zip" aria-label="Download Repo Health Monitor for Windows">Windows ↓</a>
+          <a href="https://github.com/ElliottRutherford/RepoMonitor/releases/latest/download/repo-health-monitor-app-macos.zip" aria-label="Download Repo Health Monitor for macOS (Apple silicon)" title="Apple silicon">macOS ↓</a>
+          <a href="https://github.com/ElliottRutherford/RepoMonitor/releases/latest/download/repo-health-monitor-app-linux.tar.gz" aria-label="Download Repo Health Monitor for Linux (x64)" title="x64">Linux ↓</a>
+          <a href="https://github.com/ElliottRutherford/RepoMonitor" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Elliott Rutherford</span>
+    <span>Built with HTML, CSS &amp; a lot of caffeine.</span>
+  </footer>
+
+  <script src="../../js/script.js"></script>
+</body>
+</html>

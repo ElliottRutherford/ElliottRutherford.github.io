@@ -49,10 +49,10 @@ if (navToggle && navLinks) {
 }
 
 // Highlight active nav link based on current page
-const currentPage = location.pathname.split('/').pop() || 'index.html';
+const pagePath = p => p.replace(/index\.html$/, '');
+const currentPage = pagePath(location.pathname);
 document.querySelectorAll('.nav-links a').forEach(a => {
-  const href = a.getAttribute('href').split('/').pop();
-  if (href === currentPage) {
+  if (pagePath(a.pathname) === currentPage) {
     a.classList.add('active');
     a.setAttribute('aria-current', 'page');
   }

@@ -459,3 +459,21 @@ footer {
   color: var(--indigo-l); font-weight: 500; text-decoration: none; white-space: nowrap;
 }
 .project-card .inline-link:hover { color: var(--offwhite); }
+
+/* ── 404 PAGE ── */
+#not-found {
+  min-height: calc(100vh - 5.5rem); /* fill the screen above the footer */
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 9rem 6vw 5rem;
+  position: relative; overflow: hidden;
+}
+#not-found .hero-dot { top: 20%; }
+#not-found h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 700; letter-spacing: -0.03em; line-height: 1.05;
+  margin-bottom: 1rem;
+}
+#not-found > p:not(.section-label) {
+  color: var(--slate); font-size: 1.1rem; max-width: 540px; margin-bottom: 2.5rem;
+}
