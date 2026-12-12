@@ -276,14 +276,6 @@ section { padding: 6rem 6vw; }
   border-color: rgba(92,107,192,0.3);
   background: rgba(92,107,192,0.08);
 }
-.project-link {
-  display: inline-flex; align-items: center; gap: 0.35rem;
-  font-size: 0.82rem; font-family: 'Space Grotesk', sans-serif;
-  font-weight: 600; color: var(--indigo-l);
-  text-decoration: none; margin-top: 1.25rem;
-}
-.project-link { transition: color 0.2s, transform 0.2s; }
-.project-card:hover .project-link { color: var(--offwhite); transform: translateX(3px); }
 .project-card.placeholder p a { color: var(--indigo-l); }
 .project-downloads { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
 .project-downloads a {
@@ -420,7 +412,7 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .cursor { animation: none; opacity: 1; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .btn, .project-card, .project-link { transition: none; }
+  .btn, .project-card { transition: none; }
   .btn:hover, .project-card:hover { transform: none; }
   html { scroll-behavior: auto; }
 }
