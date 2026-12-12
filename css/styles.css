@@ -81,9 +81,9 @@ nav {
 
 /* ── HERO (home page) ── */
 #hero {
-  min-height: 100vh;
+  min-height: 78vh; /* short of full height so the featured work peeks in */
   display: flex; flex-direction: column; justify-content: center;
-  padding: 10rem 6vw 6rem;
+  padding: 9rem 6vw 4rem;
   position: relative; overflow: hidden;
 }
 .hero-eyebrow {
@@ -105,8 +105,9 @@ nav {
   font-size: clamp(1.1rem, 2.5vw, 1.6rem);
   font-weight: 300; color: var(--slate);
   margin-bottom: 2.5rem;
-  display: flex; align-items: center; gap: 0.4em;
+  max-width: 34ch;
 }
+.hero-tagline .cursor { margin-left: 0.2em; }
 .cursor {
   display: inline-block; width: 2px; height: 1.2em;
   background: var(--amber); vertical-align: middle;
@@ -240,6 +241,14 @@ section { padding: 6rem 6vw; }
   border-color: var(--indigo);
   transform: translateY(-4px);
 }
+.project-card { overflow: hidden; }
+.project-shot {
+  display: block; width: calc(100% + 4rem); height: auto; aspect-ratio: 16 / 10;
+  object-fit: cover; object-position: top;
+  margin: -2rem -2rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--navy);
+}
 .project-card.placeholder {
   border-style: dashed;
   opacity: 0.5; cursor: default;
@@ -355,34 +364,19 @@ section { padding: 6rem 6vw; }
 }
 .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
 
-/* ── HOME PAGE PREVIEW LINK CARDS ── */
-.home-links {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem;
+/* ── HOME PAGE: FEATURED WORK ── */
+#featured { padding-top: 4rem; }
+.featured-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.home-more {
+  display: flex; flex-wrap: wrap; gap: 0.75rem 2rem;
+  margin-top: 2.5rem;
 }
-.home-link-card {
-  background: var(--navy2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1.75rem;
-  text-decoration: none;
-  color: inherit;
-  transition: border-color 0.2s, transform 0.2s;
+.home-more a {
+  font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; font-weight: 600;
+  color: var(--indigo-l); text-decoration: none;
+  transition: color 0.2s;
 }
-.home-link-card:hover { border-color: var(--indigo); transform: translateY(-4px); }
-.home-link-card h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem;
-}
-.home-link-card p { color: var(--slate); font-size: 0.88rem; }
-.home-link-card span {
-  display: inline-block; margin-top: 0.9rem;
-  font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 600;
-  color: var(--indigo-l);
-  transition: color 0.2s, transform 0.2s;
-}
-.home-link-card:hover span { color: var(--offwhite); transform: translateX(3px); }
+.home-more a:hover { color: var(--offwhite); }
 
 /* ── FOOTER ── */
 footer {
@@ -426,7 +420,7 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .cursor { animation: none; opacity: 1; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .btn, .project-card, .home-link-card, .project-link, .home-link-card span { transition: none; }
-  .btn:hover, .project-card:hover, .home-link-card:hover { transform: none; }
+  .btn, .project-card, .project-link { transition: none; }
+  .btn:hover, .project-card:hover { transform: none; }
   html { scroll-behavior: auto; }
 }
