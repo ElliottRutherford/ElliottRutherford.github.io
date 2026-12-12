@@ -84,6 +84,15 @@
         <li><strong>Be a good API citizen.</strong> Lookups respect each registry's rate limits, and repos shared by many packages are checked only once.</li>
       </ul>
 
+      <h2 class="reveal">The hardest part</h2>
+      <p class="reveal">Supporting ten package ecosystems: npm, Python, Maven, Gradle, Go, Rust, Ruby, PHP, .NET and Dart. Each one does things its own way:</p>
+      <ul class="reveal">
+        <li><strong>Every build file is a different format.</strong> JSON for npm and PHP, TOML for Rust and Python, XML for Maven and .NET, YAML for Dart, and Gradle and Ruby files that are actually code. Since the tool never runs code, a <code>Gemfile</code> is read as text, and anything a text reader can't follow is skipped.</li>
+        <li><strong>Every registry records the source repo differently.</strong> npm has a <code>repository</code> field. RubyGems, Packagist and pub.dev each need a fallback chain, from source link to homepage to bug tracker. Go has no central registry, so a module is resolved the way <code>go get</code> does it.</li>
+        <li><strong>Every registry has its own rules.</strong> crates.io allows one request a second and RubyGems ten. Other cases include renamed Rust crates, Go <code>replace</code> lines, and .NET versions kept in a separate <code>Directory.Packages.props</code> file.</li>
+      </ul>
+      <p class="reveal">What made it manageable was one shared shape. Each ecosystem gets its own small reader that turns its build file into the same simple list of name, version and whether it's a dev dependency. Each registry gets its own client that maps a name to a GitHub repo. A small shared pacer spaces out requests for the strict registries, crates.io and RubyGems. Adding a new ecosystem means writing those two pieces, and the rest of the app doesn't change. When a dependency can't be mapped, it's listed with the reason, such as <code>not found on npm</code> or <code>local or non-registry dependency</code>, instead of being guessed.</p>
+
       <h2 class="reveal">Built with</h2>
       <div class="project-tags reveal">
         <span class="tag">Java 21</span>
