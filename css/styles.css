@@ -205,13 +205,13 @@ section { padding: 6rem 6vw; }
 .about-bio a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .about-bio .bio-cta { margin-top: 1.8rem; }
 
-.skills-block h3 {
+.skills-block h2, .skills-block h3 {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.8rem; font-weight: 600;
   letter-spacing: 0.15em; text-transform: uppercase;
   color: var(--slate); margin-bottom: 0.75rem; margin-top: 2rem;
 }
-.skills-block h3:first-child { margin-top: 0; }
+.skills-block h2:first-child, .skills-block h3:first-child { margin-top: 0; }
 .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .tag {
   padding: 0.3rem 0.8rem;
@@ -251,9 +251,9 @@ section { padding: 6rem 6vw; }
   background: var(--navy);
 }
 .project-card.placeholder {
-  border-style: dashed;
-  opacity: 0.5; cursor: default;
+  border-style: dashed; cursor: default;
 }
+.project-card.placeholder h2, .project-card.placeholder h3 { color: var(--slate); }
 .project-card.placeholder:hover { transform: none; border-color: var(--border); }
 .project-icon {
   width: 40px; height: 40px; border-radius: 8px;
@@ -261,7 +261,7 @@ section { padding: 6rem 6vw; }
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 1.25rem; font-size: 1.2rem;
 }
-.project-card h3 {
+.project-card h2, .project-card h3 {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 1.1rem; font-weight: 600;
   margin-bottom: 0.5rem; letter-spacing: -0.01em;
@@ -273,7 +273,7 @@ section { padding: 6rem 6vw; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .project-tags .tag {
   font-size: 0.75rem;
-  color: var(--indigo-l);
+  color: #8c97d4; /* lighter than --indigo-l to pass 4.5:1 contrast */
   border-color: rgba(92,107,192,0.3);
   background: rgba(92,107,192,0.08);
 }
@@ -303,7 +303,7 @@ section { padding: 6rem 6vw; }
   line-height: 1.5;
 }
 .exp-date strong { display: block; color: var(--amber); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem; }
-.exp-body h3 {
+.exp-body h2, .exp-body h3 {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 1.1rem; font-weight: 600;
   letter-spacing: -0.01em; margin-bottom: 0.2rem;
@@ -453,8 +453,8 @@ footer {
   font-size: 0.9em; padding: 0.1rem 0.35rem; border-radius: 4px;
   background: rgba(255,255,255,0.06); color: var(--offwhite);
 }
-.project-card h3 a { color: inherit; text-decoration: none; }
-.project-card h3 a:hover { color: var(--indigo-l); }
+.project-card h2 a, .project-card h3 a { color: inherit; text-decoration: none; }
+.project-card h2 a:hover, .project-card h3 a:hover { color: var(--indigo-l); }
 .project-card .inline-link {
   color: var(--indigo-l); font-weight: 500; text-decoration: none; white-space: nowrap;
 }
